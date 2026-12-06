@@ -1,3 +1,4 @@
+import logoMark from '@/assets/logo/logo-mark.webp'
 import { cn } from '@/lib/utils'
 
 interface BrandMarkProps {
@@ -6,7 +7,7 @@ interface BrandMarkProps {
   className?: string
 }
 
-/** Career Compass logo: purple gradient "C" square + word mark. Wrap it in a link where needed. */
+/** Career Compass logo: compass "C" mark + word mark. Wrap it in a link where needed. */
 export function BrandMark({ size = 'md', className }: BrandMarkProps) {
   return (
     <span
@@ -16,12 +17,8 @@ export function BrandMark({ size = 'md', className }: BrandMarkProps) {
         className,
       )}
     >
-      <span
-        aria-hidden="true"
-        className="grid size-[34px] place-items-center rounded-[11px] bg-gradient-brand text-[19px] font-black text-white shadow-brand"
-      >
-        C
-      </span>
+      {/* Decorative: the word mark next to it already says "Career Compass". */}
+      <img src={logoMark} alt="" width={34} height={34} className="size-[34px] shrink-0" />
       Career Compass
     </span>
   )

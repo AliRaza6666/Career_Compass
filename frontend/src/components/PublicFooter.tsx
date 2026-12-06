@@ -20,7 +20,7 @@ export function PublicFooter() {
         >
           <BrandMark size="sm" />
         </Link>
-        <p className="mt-2">A Final Year Project · BS IT, PUCIT, University of the Punjab</p>
+        <p className="mt-2">Career Compass — An AI-powered career guidance and roadmap platform 03f.</p>
       </div>
 
       <p>© {CURRENT_YEAR} Career Compass. All rights reserved.</p>
