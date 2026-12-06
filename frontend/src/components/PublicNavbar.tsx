@@ -55,7 +55,10 @@ export function PublicNavbar() {
   return (
     <header
       ref={headerRef}
-      className="relative flex min-h-[70px] items-center justify-between gap-3 px-[6%] tablet:min-h-[82px] tablet:gap-6 tablet:px-[6.5%]"
+      // Glass: 12% white + 16px backdrop blur. The 1px edge is an inset ring rather than a border so the
+      // bar's size and spacing don't change. z-10 keeps the mobile dropdown above the page now that the
+      // backdrop blur gives the header its own stacking layer.
+      className="relative z-10 flex min-h-[70px] items-center justify-between gap-3 bg-surface/12 px-[6%] shadow-[0_8px_32px_rgb(76_57_145/0.08)] inset-ring inset-ring-surface/20 backdrop-blur-[16px] tablet:min-h-[82px] tablet:gap-6 tablet:px-[6.5%]"
     >
       <Link
         to={sectionHref('home')}
