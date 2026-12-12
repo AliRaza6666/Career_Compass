@@ -1,0 +1,24 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>CORS check</title>
+<body style="font-family:system-ui;max-width:640px;margin:2rem auto">
+<h3>Browser CORS check</h3>
+<p>Serve this page from the origin your frontend will use:<br>
+<code>python -m http.server 5173 --directory docs</code> then open
+<code>http://localhost:5173/cors_check.html</code></p>
+<button onclick="run('http://localhost:8000')">Call API on :8000</button>
+<pre id="out">press the button</pre>
+<script>
+async function run(base) {
+  const out = document.getElementById('out');
+  try {
+    // JSON + Authorization header forces a real CORS preflight (OPTIONS) request.
+    const r = await fetch(base + '/api/auth/me', {
+      headers: {'Content-Type': 'application/json', 'Authorization': 'Bearer test'}
+    });
+    out.textContent = 'CORS OK. Server answered ' + r.status + ' (401 is correct: token is fake)\n' + await r.text();
+  } catch (e) {
+    out.textContent = 'BLOCKED or server down: ' + e + '\nOpen DevTools > Console. If it says CORS, fix CLIENT_URL in .env.\nIf the server crashed (500) the browser ALSO shows a CORS error: check the uvicorn terminal first.';
+  }
+}
+</script>
